@@ -1,0 +1,17 @@
+spring:
+  application:
+    name: aegis-spring-example
+  security:
+    oauth2:
+      client:
+        registration:
+          aegis:
+            provider: aegis
+            client-id: app_spring
+            authorization-grant-type: authorization_code
+            redirect-uri: "{baseUrl}/login/oauth2/code/{registrationId}"
+            scope: openid,profile,email,offline_access
+        provider:
+          aegis:
+            issuer-uri: ${AEGIS_ISSUER:http://localhost:4000}
+

@@ -1,0 +1,23 @@
+/target/
+/.aegis/
+.aegis-*/
+.env
+*.db
+*.db-shm
+*.db-wal
+aegis.yaml
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# Frontend
+/console/node_modules/
+/console/dist/
+/console/*.tsbuildinfo
+
+# OS
+.DS_Store
+Thumbs.db

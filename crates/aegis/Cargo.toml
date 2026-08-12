@@ -1,0 +1,41 @@
+[package]
+name = "aegis"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "Developer-first self-hosted identity platform"
+
+[[bin]]
+name = "aegis"
+path = "src/main.rs"
+
+[dependencies]
+anyhow = "1.0"
+argon2 = "0.5"
+axum = { version = "0.8", features = ["form", "macros"] }
+base64 = "0.22"
+clap = { version = "4.5", features = ["derive", "env"] }
+http = "1.3"
+jsonwebtoken = "9.3"
+mime_guess = "2.0"
+rand = "0.8"
+rsa = { version = "0.9", features = ["pem"] }
+rust-embed = "8.7"
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+serde_yaml = "0.9"
+sha2 = "0.10"
+sqlx = { version = "0.8", features = ["runtime-tokio-rustls", "sqlite", "migrate", "chrono"] }
+subtle = "2.6"
+thiserror = "2.0"
+time = { version = "0.3", features = ["serde", "formatting"] }
+tokio = { version = "1.47", features = ["full"] }
+tower-http = { version = "0.6", features = ["cors", "request-id", "sensitive-headers", "set-header", "trace"] }
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter", "json"] }
+ulid = "1.2"
+url = "2.5"
+
+[dev-dependencies]
+tower = { version = "0.5", features = ["util"] }
+

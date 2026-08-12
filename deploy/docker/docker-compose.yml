@@ -1,0 +1,23 @@
+services:
+  aegis:
+    build:
+      context: ../..
+      dockerfile: deploy/docker/Dockerfile
+    command: ["dev", "--config", "/etc/aegis/aegis.yaml", "--data-dir", "/data"]
+    environment:
+      AEGIS_BIND: 0.0.0.0
+      AEGIS_ISSUER: http://localhost:4000
+      RUST_LOG: aegis=info
+    ports:
+      - "4000:4000"
+    volumes:
+      - aegis-data:/data
+    healthcheck:
+      test: ["CMD", "/usr/local/bin/aegis", "validate", "--config", "/etc/aegis/aegis.yaml"]
+      interval: 10s
+      timeout: 3s
+      retries: 5
+
+volumes:
+  aegis-data:
+

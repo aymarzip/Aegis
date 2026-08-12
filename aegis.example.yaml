@@ -1,0 +1,48 @@
+version: "1"
+
+project:
+  name: pulse
+
+server:
+  issuer: http://localhost:4000
+  bind: 127.0.0.1
+  port: 4000
+
+applications:
+  - id: web
+    name: Pulse
+    type: web
+    redirect_uris:
+      - http://localhost:4000/playground/callback
+  - id: pulse
+    name: Pulse
+    type: web
+    redirect_uris:
+      - http://localhost:3000/auth/callback
+  - id: spring
+    name: Spring example
+    type: web
+    redirect_uris:
+      - http://localhost:8080/login/oauth2/code/aegis
+
+authentication:
+  email_password:
+    enabled: true
+    email_verification: required
+  passkeys:
+    enabled: false
+  providers: {}
+
+mfa:
+  totp:
+    enabled: false
+
+sessions:
+  access_token_ttl: 15m
+  refresh_token_ttl: 30d
+  session_ttl: 30d
+
+security:
+  refresh_rotation: true
+  csrf: true
+  login_rate_limit_per_minute: 10
